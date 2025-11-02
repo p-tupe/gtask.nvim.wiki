@@ -35,6 +35,17 @@ Tasks use standard markdown checkbox syntax!**Format Rules:**
     - `true` (default): Completed tasks remain in markdown as historical records
     - `false`: Completed tasks are deleted from markdown to mirror Google Tasks exactly
 
+## Auto-sync on buffer write
+
+```lua
+vim.api.nvim_create_autocmd("BufWritePost", {
+  pattern = vim.fn.expand("~/gtask.nvim") .. "/*.md",
+  callback = function()
+    require('gtask').sync()
+  end,
+})
+```
+
 ## Other Notes
 
 - Filenames are auto-normalized (e.g., "My Shopping List" → `my-shopping-list.md`) to prevent duplicates
