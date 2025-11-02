@@ -1,5 +1,4 @@
-
-### Markdown Task Format
+## Markdown Task Format
 
 Tasks use standard markdown checkbox syntax!**Format Rules:**
 
@@ -12,7 +11,7 @@ Tasks use standard markdown checkbox syntax!**Format Rules:**
   - When syncing from Google, time is only shown if not midnight
 - **Blank lines**: One blank line may separate a task from its description
 
-### 2-Way Sync
+## 2-Way Sync
 
 `:GtaskSync` performs intelligent bidirectional synchronization:
 
@@ -27,9 +26,15 @@ Tasks use standard markdown checkbox syntax!**Format Rules:**
      - Tasks in Google but not in markdown → Written to `[normalized-list-name].md`
      - Tasks in both locations → Updated to match (markdown is source of truth)
 
-**Important Notes:**
+### Deletion Sync
+
+- **Markdown → Google**: When you delete a task from markdown, it will be deleted from Google Tasks on the next sync.
+- **Google → Markdown**:
+  - **Incomplete tasks**: Deleted from markdown to match Google Tasks
+  - **Completed tasks**: Behavior controlled by `keep_completed_in_markdown` config option:
+    - `true` (default): Completed tasks remain in markdown as historical records
+    - `false`: Completed tasks are deleted from markdown to mirror Google Tasks exactly
+
+## Other Notes
 
 - Filenames are auto-normalized (e.g., "My Shopping List" → `my-shopping-list.md`) to prevent duplicates
-- The H1 heading in the file preserves the original list name from Google Tasks
-- The markdown directory is created automatically if it doesn't exist
-- Files/directories matching `ignore_patterns` are skipped during scanning
