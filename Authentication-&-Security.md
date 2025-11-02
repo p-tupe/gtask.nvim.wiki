@@ -1,5 +1,3 @@
-### Authentication & Security
-
 The plugin uses a secure OAuth proxy service for authentication. No manual Google Cloud setup required!
 
 **Authentication Flow:**
