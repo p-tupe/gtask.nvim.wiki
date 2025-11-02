@@ -24,7 +24,7 @@ Tasks use standard markdown checkbox syntax!**Format Rules:**
    - Syncs in both directions:
      - Tasks in markdown but not in Google → Created in Google Tasks
      - Tasks in Google but not in markdown → Written to `[normalized-list-name].md`
-     - Tasks in both locations → Updated to match (markdown is source of truth)
+     - Tasks in both locations → Updated to match (based on whichever was updated most recently)
 
 ### Deletion Sync
 
